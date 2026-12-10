@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tutorial 3 - Exercise 7 (jQuery AJAX)</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <label for="liveSearchInput">Live Student Search (AJAX):</label>
+  <input type="text" id="liveSearchInput" placeholder="Type a student name..." />
+  <div id="liveSearchResults"></div>
+
+  <script>
+    // Implemented by: [Aymen kouba A5]
+    $(document).ready(function () {
+      $("#liveSearchInput").on("keyup", function () {
+        var query = $(this).val().trim();
+
+        if (query === "") {
+          $("#liveSearchResults").html("");
+          return;
+        }
+
+        $.ajax({
+          url: "search_students.php",
+          type: "GET",
+          data: { q: query },
+          dataType: "text",
+          success: function (response) {
+            $("#liveSearchResults").html(response);
+          },
+          error: function (xhr, status, error) {
+            $("#liveSearchResults").html("<p>Error loading results: " + error + "</p>");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
