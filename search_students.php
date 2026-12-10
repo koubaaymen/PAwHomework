@@ -1,5 +1,5 @@
 <?php
-// Implemented by: Said Sahi - G5
+// Implemented by: Said Sahi G5 | Yanis Rezgui G5 | Aymen Kouba G5 | Abdellah Bouchaieb G5 
 $strName = $_GET["strName"];
 
 $dbLocalhost = mysqli_connect("localhost", "root", "")
