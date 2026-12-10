@@ -1,6 +1,6 @@
 <?php
-// Implemented by: Said Sahi G5 | Yanis Rezgui G5 | Aymen Kouba G5 | Abdellah Bouchaieb G1
-$strName = $_GET["strName"];
+// Implemented by: Said Sahi G5 
+$strName = $_GET["strName"]; 
 
 $dbLocalhost = mysqli_connect("localhost", "root", "")
     or die("Could not connect: " . mysqli_error($dbLocalhost));
