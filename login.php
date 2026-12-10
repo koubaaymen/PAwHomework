@@ -1,21 +1,21 @@
 <?php
-// Implemented by: [Said Sahi A5]
+// Implemented by: Said Sahi - G5
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Login - Attendance System</title>
+    <title>Login</title>
 </head>
 <body>
     <h2>Login</h2>
-    <form action="check_login.php" method="POST">
+    <form action="check_login.php" method="post">
         <p>
-            <label for="username">Username:</label>
+            <label for="username">Username: </label>
             <input type="text" name="username" id="username" required>
         </p>
         <p>
-            <label for="password">Password:</label>
+            <label for="password">Password: </label>
             <input type="password" name="password" id="password" required>
         </p>
         <p>

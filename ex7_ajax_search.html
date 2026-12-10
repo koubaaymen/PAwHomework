@@ -1,40 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Tutorial 3 - Exercise 7 (jQuery AJAX)</title>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <meta charset="UTF-8">
+    <title>Tutorial 3 - Exercise 7</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
-  <label for="liveSearchInput">Live Student Search (AJAX):</label>
-  <input type="text" id="liveSearchInput" placeholder="Type a student name..." />
-  <div id="liveSearchResults"></div>
+    <!--
+        Exercise 7 - 1.
+        Use case: live search of students.
+        On the session page the professor can type the first letters of a student's username,
+        and the list of students that match is loaded from the database and shown under the field
+        while he is typing, without reloading the page.
+        What it brings to the user: he finds a student quickly without scrolling the whole list
+        or submitting a form, and the results always come from the database so they are up to date.
+    -->
+    <h2>Search Students</h2>
+    <p>
+        <label for="strName">Student username: </label>
+        <input type="text" name="strName" id="strName">
+    </p>
+    <div id="strNameResult"></div>
 
-  <script>
-    // Implemented by: [Aymen kouba A5]
-    $(document).ready(function () {
-      $("#liveSearchInput").on("keyup", function () {
-        var query = $(this).val().trim();
+    <script>
+        // Implemented by: Aymen Kouba - G5
+        let xhrequest = null;
 
-        if (query === "") {
-          $("#liveSearchResults").html("");
-          return;
+        function changePage() {
+            if (xhrequest.readyState == 4 && xhrequest.status == 200) {
+                $("#strNameResult").html(xhrequest.responseText);
+            }
         }
 
-        $.ajax({
-          url: "search_students.php",
-          type: "GET",
-          data: { q: query },
-          dataType: "text",
-          success: function (response) {
-            $("#liveSearchResults").html(response);
-          },
-          error: function (xhr, status, error) {
-            $("#liveSearchResults").html("<p>Error loading results: " + error + "</p>");
-          }
+        $(document).ready(function() {
+            $("#strName").on("keyup", function() {
+                let strName = $(this).val().trim();
+
+                if (strName == "") {
+                    $("#strNameResult").html("");
+                    return;
+                }
+
+                try {
+                    xhrequest = new XMLHttpRequest();
+                }
+                catch (error) {
+                    $("#strNameResult").text("Cannot run Ajax code using this browser");
+                    return;
+                }
+
+                let strUrl = "search_students.php?strName=" + strName;
+
+                xhrequest.onreadystatechange = changePage;
+                xhrequest.open("GET", strUrl, true);
+                xhrequest.send(null);
+            });
         });
-      });
-    });
-  </script>
+    </script>
 </body>
 </html>
